@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pipeline Fusion Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: oklch(0.1808 0.0535 313.7159);
+      --foreground: oklch(0.8624 0.1307 326.6356);
+      --card: oklch(0.2398 0.0661 313.2337);
+      --card-foreground: oklch(0.8624 0.1307 326.6356);
+      --popover: oklch(0.2398 0.0661 313.2337);
+      --popover-foreground: oklch(0.8624 0.1307 326.6356);
+      --primary: oklch(0.7543 0.2319 332.0212);
+      --primary-foreground: oklch(0.1608 0.0493 327.5673);
+      --secondary: oklch(0.3184 0.0915 319.6465);
+      --secondary-foreground: oklch(0.8624 0.1307 326.6356);
+      --muted: oklch(0.2701 0.0770 312.3525);
+      --muted-foreground: oklch(0.7116 0.1623 327.1132);
+      --accent: oklch(0.3558 0.1201 325.7655);
+      --accent-foreground: oklch(0.8624 0.1307 326.6356);
+      --destructive: oklch(0.6539 0.2441 7.1740);
+      --border: oklch(0.3280 0.1202 313.5393);
+      --input: oklch(0.3184 0.0915 319.6465);
+      --ring: oklch(0.7543 0.2319 332.0212);
+      --radius: 0.5rem;
+      --font-sans: 'Quicksand', sans-serif;
+    }
+
+    body {
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: var(--font-sans);
+    }
+
+    @keyframes flow {
+      to { stroke-dashoffset: -24; }
+    }
+    .animate-flow {
+      animation: flow 1s linear infinite;
+    }
+    
+    /* State Animations with Rose Palette */
+    @keyframes node-active-pulse {
+      0%, 100% { 
+        box-shadow: 0 0 15px var(--primary), inset 0 0 5px var(--primary); 
+        transform: scale(1.1);
+        border-color: var(--primary);
+      }
+      50% { 
+        box-shadow: 0 0 35px var(--primary), inset 0 0 15px var(--primary); 
+        transform: scale(1.15);
+        border-color: var(--foreground);
+      }
+    }
+    @keyframes node-success-bloom {
+      0% { box-shadow: 0 0 0px oklch(0.75 0.15 150); }
+      50% { box-shadow: 0 0 25px oklch(0.75 0.15 150 / 0.8); }
+      100% { box-shadow: 0 0 10px oklch(0.75 0.15 150 / 0.4); }
+    }
+    @keyframes node-failure-shake {
+      0%, 100% { transform: translateX(0); box-shadow: 0 0 5px var(--destructive); }
+      20%, 60% { transform: translateX(-3px); box-shadow: 0 0 20px var(--destructive); }
+      40%, 80% { transform: translateX(3px); box-shadow: 0 0 20px var(--destructive); }
+    }
+    
+    .animate-node-active { animation: node-active-pulse 2s infinite ease-in-out; z-index: 50; }
+    .animate-node-success { animation: node-success-bloom 1.5s forwards ease-out; }
+    .animate-node-failure { animation: node-failure-shake 0.4s infinite ease-in-out; z-index: 50; }
+
+    /* Custom scrollbar for Rose theme */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--background);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--muted-foreground);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
+  <script type="importmap">
+  {
+    "imports": {
+      "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+      "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+      "react": "https://esm.sh/react@^19.2.3",
+      "react/": "https://esm.sh/react@^19.2.3/"
+    }
+  }
+  </script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="antialiased overflow-hidden">
+  <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
